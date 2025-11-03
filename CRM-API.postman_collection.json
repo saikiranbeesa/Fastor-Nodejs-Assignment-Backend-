@@ -1,0 +1,150 @@
+{
+	"info": {
+		"_postman_id": "a1b2c3d4-e5f6-g7h8-i9j0-k1l2m3n4o5p6",
+		"name": "CRM API",
+		"description": "API collection for CRM system with employee authentication and lead management",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "Authentication",
+			"item": [
+				{
+					"name": "Register Employee",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"name\": \"John Doe\",\n    \"email\": \"john@example.com\",\n    \"password\": \"password123\"\n}"
+						},
+						"url": {
+							"raw": "http://localhost:3000/api/employees/register",
+							"host": ["http://localhost:3000"],
+							"path": ["api", "employees", "register"]
+						}
+					}
+				},
+				{
+					"name": "Login Employee",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"email\": \"john@example.com\",\n    \"password\": \"password123\"\n}"
+						},
+						"url": {
+							"raw": "http://localhost:3000/api/employees/login",
+							"host": ["http://localhost:3000"],
+							"path": ["api", "employees", "login"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "Enquiries",
+			"item": [
+				{
+					"name": "Submit Public Enquiry",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"name\": \"Student Name\",\n    \"email\": \"student@example.com\",\n    \"courseInterest\": \"Web Development\"\n}"
+						},
+						"url": {
+							"raw": "http://localhost:3000/api/enquiries/public",
+							"host": ["http://localhost:3000"],
+							"path": ["api", "enquiries", "public"]
+						}
+					}
+				},
+				{
+					"name": "Get Unclaimed Enquiries",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{authToken}}"
+							}
+						],
+						"url": {
+							"raw": "http://localhost:3000/api/enquiries/public",
+							"host": ["http://localhost:3000"],
+							"path": ["api", "enquiries", "public"]
+						}
+					}
+				},
+				{
+					"name": "Get Claimed Enquiries",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{authToken}}"
+							}
+						],
+						"url": {
+							"raw": "http://localhost:3000/api/enquiries/private",
+							"host": ["http://localhost:3000"],
+							"path": ["api", "enquiries", "private"]
+						}
+					}
+				},
+				{
+					"name": "Claim Enquiry",
+					"request": {
+						"method": "PATCH",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{authToken}}"
+							}
+						],
+						"url": {
+							"raw": "http://localhost:3000/api/enquiries/:id/claim",
+							"host": ["http://localhost:3000"],
+							"path": ["api", "enquiries", ":id", "claim"],
+							"variable": [
+								{
+									"key": "id",
+									"value": "1"
+								}
+							]
+						}
+					}
+				}
+			]
+		}
+	],
+	"variable": [
+		{
+			"key": "baseUrl",
+			"value": "http://localhost:3000"
+		},
+		{
+			"key": "authToken",
+			"value": "your_jwt_token_here"
+		}
+	]
+}
